@@ -20,7 +20,7 @@ class BookViewModel @Inject constructor(val bookRepository: BooksRepository) : V
 
     init {
         viewModelScope.launch {
-            books = MutableStateFlow<List<Book>>(bookRepository.getBooks())
+            books.value = bookRepository.getBooks()
         }
     }
 
