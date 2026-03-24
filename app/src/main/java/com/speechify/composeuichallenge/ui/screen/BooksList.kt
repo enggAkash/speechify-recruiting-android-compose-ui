@@ -1,5 +1,7 @@
 package com.speechify.composeuichallenge.ui.screen
 
+import android.text.Spanned
+import android.text.SpannedString
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,8 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.core.text.HtmlCompat
+import androidx.core.text.toHtml
 import coil3.compose.rememberAsyncImagePainter
 import com.speechify.composeuichallenge.data.Book
 
@@ -50,29 +54,38 @@ fun BooksList(
                 }
             )
 
-            LazyColumn() {
+            LazyColumn(
+                modifier = Modifier
+                    .padding(5.dp)
+                    .fillMaxWidth()
+            ) {
                 items(books.value.size) { index ->
                     val book = books.value[index]
                     Card(
                         modifier = Modifier
                             .padding(horizontal = 10.dp, vertical = 5.dp)
-                            .height(120.dp),
+                            .height(120.dp)
+                            .fillMaxWidth(),
                         shape = RoundedCornerShape(CornerSize(10.dp))
                     ) {
 
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             Image(
                                 rememberAsyncImagePainter(book.imageUrl),
                                 contentDescription = "Book Image",
                                 modifier = Modifier.aspectRatio((4 / 3).toFloat())
                             )
 
-                            Text(book.name, style = MaterialTheme.typography.titleMedium)
-                            Text("By ${book.author}", style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                "Description: ${book.description}",
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            Column() {
+                                Text(book.name, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "By ${book.author}",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
                         }
 
                     }
