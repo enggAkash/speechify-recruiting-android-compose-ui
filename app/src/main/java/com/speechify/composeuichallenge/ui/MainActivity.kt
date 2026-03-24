@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -30,9 +31,13 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ComposeUIChallengeTheme {
+
+                val books = viewModel.books.collectAsState()
+                val query = viewModel.query.collectAsState()
+
                 BooksList(
-                    viewModel.filterBooks(),
-                    viewModel.query
+                    books,
+                    query
                 ) {
                     viewModel.setQuery(it)
                 }
