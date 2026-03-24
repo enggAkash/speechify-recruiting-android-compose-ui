@@ -16,7 +16,7 @@ class BookViewModel @Inject constructor(val bookRepository: BooksRepository) : V
     private val _query = MutableStateFlow("")
     var query = _query.asStateFlow()
 
-    var books: MutableStateFlow<List<Book>> = MutableListof
+    var books: MutableStateFlow<List<Book>> = MutableStateFlow<List<Book>>(emptyList())
 
     init {
         viewModelScope.launch {
