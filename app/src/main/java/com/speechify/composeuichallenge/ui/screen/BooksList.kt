@@ -2,6 +2,7 @@ package com.speechify.composeuichallenge.ui.screen
 
 import android.text.Spanned
 import android.text.SpannedString
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -59,8 +61,7 @@ fun BooksList(
                     .padding(5.dp)
                     .fillMaxWidth()
             ) {
-                items(books.value.size) { index ->
-                    val book = books.value[index]
+                items(books.value) { book ->
                     Card(
                         modifier = Modifier
                             .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -71,12 +72,12 @@ fun BooksList(
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().animateItem()
                         ) {
                             Image(
                                 rememberAsyncImagePainter(book.imageUrl),
                                 contentDescription = "Book Image",
-                                modifier = Modifier.aspectRatio((4 / 3).toFloat())
+                                modifier = Modifier.aspectRatio((4 / 3).toFloat()),
                             )
 
                             Column() {
